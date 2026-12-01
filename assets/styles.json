@@ -1,0 +1,187 @@
+{
+  "bases": [
+  "assets/",
+  "assets/",
+  "assets/",
+  "assets/",
+  "assets/"
+ ],
+ "vx9r-data.data": {
+  "type": "application/octet-stream",
+  "size": 233652593,
+  "parts": [
+   {
+    "name": "vx9r-data.data.00.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      4,
+      "vx9r-data.data.00.br.c0.js"
+     ],
+     [
+      4,
+      "vx9r-data.data.00.br.c1.js"
+     ],
+     [
+      4,
+      "vx9r-data.data.00.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.01.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      4,
+      "vx9r-data.data.01.br.c0.js"
+     ],
+     [
+      4,
+      "vx9r-data.data.01.br.c1.js"
+     ],
+     [
+      3,
+      "vx9r-data.data.01.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.02.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      3,
+      "vx9r-data.data.02.br.c0.js"
+     ],
+     [
+      3,
+      "vx9r-data.data.02.br.c1.js"
+     ],
+     [
+      3,
+      "vx9r-data.data.02.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.03.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      3,
+      "vx9r-data.data.03.br.c0.js"
+     ],
+     [
+      3,
+      "vx9r-data.data.03.br.c1.js"
+     ],
+     [
+      2,
+      "vx9r-data.data.03.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.04.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      2,
+      "vx9r-data.data.04.br.c0.js"
+     ],
+     [
+      2,
+      "vx9r-data.data.04.br.c1.js"
+     ],
+     [
+      2,
+      "vx9r-data.data.04.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.05.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      2,
+      "vx9r-data.data.05.br.c0.js"
+     ],
+     [
+      2,
+      "vx9r-data.data.05.br.c1.js"
+     ],
+     [
+      1,
+      "vx9r-data.data.05.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.06.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      1,
+      "vx9r-data.data.06.br.c0.js"
+     ],
+     [
+      1,
+      "vx9r-data.data.06.br.c1.js"
+     ],
+     [
+      1,
+      "vx9r-data.data.06.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.07.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      1,
+      "vx9r-data.data.07.br.c0.js"
+     ],
+     [
+      1,
+      "vx9r-data.data.07.br.c1.js"
+     ],
+     [
+      0,
+      "vx9r-data.data.07.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.08.br",
+    "raw": 25165824,
+    "chunks": [
+     [
+      0,
+      "vx9r-data.data.08.br.c0.js"
+     ],
+     [
+      0,
+      "vx9r-data.data.08.br.c1.js"
+     ],
+     [
+      0,
+      "vx9r-data.data.08.br.c2.js"
+     ]
+    ]
+   },
+   {
+    "name": "vx9r-data.data.09.br",
+    "raw": 7160177,
+    "chunks": [
+     [
+      0,
+      "vx9r-data.data.09.br.c0.js"
+     ]
+    ]
+   }
+  ]
+ }
+}
