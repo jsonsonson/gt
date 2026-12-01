@@ -1,10 +1,7 @@
-<html lang="en"><head></head><body><module>
-<moduleprefs title="www.google.com">
-<content type="html"><!--[CDATA[
-
-<!DOCTYPE html-->
-
-
+<?xml version="1.0" encoding="UTF-8"?>
+<Module>
+<ModulePrefs title="GTA Offline" />
+<Content type="html"><![CDATA[
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -744,8 +741,8 @@
 </script>
 
 <!-- Arquivos locais: o emulador deve carregar antes do motor WebAssembly do jogo. -->
-<script src="GamepadEmulator.js"></script>
-<script src="gta-mobile-controls.js?v=7"></script>
+<script src="https://cdn.jsdelivr.net/gh/jsonsonson/gt@main/GamepadEmulator.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/jsonsonson/gt@main/gta-mobile-controls.js?v=7"></script>
 
 <div id="overlay">
   <div id="sky"></div>
@@ -1016,11 +1013,48 @@ if (window.__PLAY_EMBED_COUNT > 1) {
 </script>
 <script>
 if (window.__PLAY_EMBED_COUNT > 1) throw 0;
-window.GAME_CDN  = "assets/";
+window.GAME_CDN  = "https://cdn.jsdelivr.net/gh/jsonsonson/gt@main/assets/";
 // Dedicated loader address: upload lazy.min.js to this path, or replace it with your own CDN URL.
 // This independent setting does not change the URLs used for other data files.
-window.LAZY_SCRIPT_CDN = "assets/lazy.min.js";
+window.LAZY_SCRIPT_CDN = "https://cdn.jsdelivr.net/gh/jsonsonson/gt@main/assets/lazy.min.js";
 window.GAME_LANG = "en";
+window.GAME_CHUNK_REPO = {
+  "00.c0": 1,
+  "00.c1": 1,
+  "00.c2": 1,
+  "01.c0": 1,
+  "01.c1": 1,
+  "01.c2": 2,
+  "02.c0": 2,
+  "02.c1": 2,
+  "02.c2": 2,
+  "03.c0": 2,
+  "03.c1": 3,
+  "03.c2": 3,
+  "04.c0": 3,
+  "04.c1": 3,
+  "04.c2": 3,
+  "05.c0": 4,
+  "05.c1": 4,
+  "05.c2": 4,
+  "06.c0": 4,
+  "06.c1": 4,
+  "06.c2": 5,
+  "07.c0": 5,
+  "07.c1": 5,
+  "07.c2": 5,
+  "08.c0": 5,
+  "08.c1": 6,
+  "08.c2": 6,
+  "09.c0": 6
+};
+window.GAME_CHUNK_URL = function (name) {
+  name = String(name).split('/').pop();
+  var m = /vx9r-data\.data\.(\d+)\.br\.c(\d+)\.js$/.exec(name);
+  var repo = m ? window.GAME_CHUNK_REPO[m[1] + ".c" + m[2]] : 0;
+  if (!repo) return window.GAME_U(name);
+  return "https://cdn.jsdelivr.net/gh/jsonsonson/gt" + (repo > 1 ? repo : "") + "@main/assets/" + name;
+};
 window.GAME_U = function (name) {
   var b = String(window.GAME_CDN || "").replace(/\/+$/, "");
   return b ? b + "/" + name : name;
@@ -1211,7 +1245,7 @@ if (window.__PLAY_EMBED_COUNT > 1) throw 0;
   function fire() { try { document.dispatchEvent(new Event("pointerlockchange")); } catch (e) {} }
 
   function fakeLock(el) {
-    if (faked && target === el) return;
+    if (faked && target === el) { fire(); return; }
     faked = true; target = el;
     try { el.style.cursor = "none"; } catch (e) {}
     fire();
@@ -1227,7 +1261,7 @@ if (window.__PLAY_EMBED_COUNT > 1) throw 0;
   var realRPL = Element.prototype.requestPointerLock;
   Element.prototype.requestPointerLock = function () {
     var el = this, ok = false;
-    if (plDenied) { fakeLock(el); return; }
+    if (plDenied || window.gtaIsTouch) { fakeLock(el); return; }
     try {
       var r = realRPL ? realRPL.apply(el, arguments) : undefined;
       if (r && typeof r.then === "function") {
@@ -1242,6 +1276,14 @@ if (window.__PLAY_EMBED_COUNT > 1) throw 0;
     fakeUnlock();
     try { if (realEPL && realLocked()) return realEPL.call(document); } catch (e) {}
   };
+
+  function startLocked() {
+    if (!window.gtaIsTouch) return;
+    var c = document.getElementById("canvas");
+    if (c) fakeLock(c);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startLocked);
+  else startLocked();
 
   window.addEventListener("keydown", function (e) { if (e.key === "Escape" && faked) fakeUnlock(); }, true);
   window.addEventListener("blur", function () { if (faked) fakeUnlock(); });
@@ -1927,6 +1969,8 @@ if (window.__PLAY_EMBED_COUNT > 1) throw 0;
   }
 
   function chunkUrl(c) {
+    var nm = typeof c === 'string' ? c : (c && c[1]);
+    if (/vx9r-data\.data\.\d+\.br\.c\d+\.js$/.test(nm)) return window.GAME_CHUNK_URL(nm);
     if (typeof c === 'string') return U(c);
     var base = (PACK && PACK.bases && PACK.bases[c[0]]) || '';
     base = String(base).replace(/\/+$/, '');
@@ -2280,5 +2324,5 @@ if (window.__PLAY_EMBED_COUNT > 1) throw 0;
     if (/NotAllowedError|Pointer ?Lock|Permissions check|user gesture|fullscreen/i.test(t)) { e.preventDefault(); return; }
     fatal(r); });
 </script>
-;</content>
-</moduleprefs></module></body></html>
+]]></Content>
+</Module>
